@@ -48,8 +48,8 @@ All endpoints require `X-API-Key`, except the root health/readiness information 
 ### Example scan
 
 ```bash
-export SCANNER_URL="https://YOUR-SERVICE.onrender.com"
-export SCANNER_TOKEN="your-render-API_TOKEN"
+export SCANNER_URL="place app deployment URL here"
+export SCANNER_TOKEN="api access token for app"
 
 curl --fail-with-body \
   -H "X-API-Key: $SCANNER_TOKEN" \
@@ -75,7 +75,7 @@ VIRUSTOTAL_API_KEY=
 VIRUSTOTAL_UPLOAD_UNKNOWN=true
 ```
 
-Set these in Render's Environment settings. `VIRUSTOTAL_API_KEY` should be stored as a secret. `VIRUSTOTAL_UPLOAD_UNKNOWN` controls whether an unknown hash is uploaded; it does not affect lookups for existing reports.
+Set these in Environment settings. `VIRUSTOTAL_API_KEY` should be stored as a secret. `VIRUSTOTAL_UPLOAD_UNKNOWN` controls whether an unknown hash is uploaded; it does not affect lookups for existing reports.
 
 ## Run locally with Docker
 
@@ -103,13 +103,12 @@ Then call `http://localhost:10000/scan` with the `X-API-Key` header and multipar
 
 - This is a **preliminary file-inspection API, not a malware sandbox**. FFmpeg, FFprobe and ExifTool parse attacker-controlled input and may themselves contain vulnerabilities.
 - Use a long random API token. Never expose it or the VirusTotal API key in browser-side JavaScript.
-- One scan runs at a time per service process. Render Free may sleep after inactivity; the first request after sleep can take time.
-- Uploads are written to temporary storage and deleted after processing. Render's filesystem is ephemeral; the service does not archive videos.
+- One scan runs at a time per service process. 
+- Uploads are written to temporary storage and deleted after processing. 
 - The 100 MiB limit is enforced while copying the upload to a temporary file. The hosting platform may also impose request limits.
 - Large, high-resolution, malformed or unusually complex videos may exceed CPU or timeout limits. A timeout means incomplete analysis, not a clean result.
 - Do not execute files or extract/run embedded content. For higher-risk samples, use a disposable VM with networking disabled, no shared folders and snapshots.
 - Only upload files you are entitled to access and scan. This API does not bypass website access controls, download restrictions, or copyright permissions.
-- Render Free is appropriate for personal testing, not a production malware-analysis service.
 
 ## Configuration
 
