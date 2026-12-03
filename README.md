@@ -14,20 +14,6 @@ It is a video-file scanner, **not** an AI-video detector, website reputation ser
 
 A valid-looking video is not necessarily safe. These checks are preliminary inspection, not a guarantee that a file is harmless and not a fully isolated malware sandbox.
 
-## Render Free deployment
-
-The project is designed for a small Render Free web service (512 MB RAM). ClamAV is not installed or run; VirusTotal performs the multi-engine malware analysis remotely when enabled. FFprobe, FFmpeg and ExifTool run locally and sequentially to reduce resource use.
-
-1. Create a GitHub repository and upload the contents of this folder.
-2. In Render, select **New + → Blueprint** and connect the repository.
-3. Render detects `render.yaml`; deploy the `free` web service.
-4. In the Render dashboard, open the service's **Environment** page.
-5. Set `VIRUSTOTAL_ENABLED=true` and add `VIRUSTOTAL_API_KEY` as a secret environment variable if you want VirusTotal scanning. Keep the key private.
-6. Leave `VIRUSTOTAL_UPLOAD_UNKNOWN=true` to submit files that do not already have a VirusTotal report, or set it to `false` to do hash lookups only.
-7. Keep the generated `API_TOKEN` private. Check `https://YOUR-SERVICE.onrender.com/health` after deployment.
-
-Do not commit `.env`, API tokens, or VirusTotal keys to GitHub.
-
 ## VirusTotal: privacy, terms and limits — read before enabling
 
 - The default integration uses VirusTotal's **standard/public API**. Files submitted through it are added to the VirusTotal dataset and may be accessible to the security community and partners. VirusTotal also warns that indicators queried through the API may be added to its dataset. Do not submit private, confidential, personal, or sensitive videos—or query sensitive indicators—unless your agreement and sharing expectations explicitly permit it.
